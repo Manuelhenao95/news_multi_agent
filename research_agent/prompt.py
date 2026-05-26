@@ -54,22 +54,24 @@ Then call `send_report_email` with a JSON string in this EXACT structure:
     "top_signal": "Most impactful headline of the day",
     "tldr_bullets": ["bullet 1", "bullet 2", "bullet 3"],
     "tech_news": [
-        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "..."},
-        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "..."},
-        {"title": "...", "url": "...", "score": 8, "tldr": "...", "deep_dive": "...", "analogy": "..."}
+        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]},
+        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]},
+        {"title": "...", "url": "...", "score": 8, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]}
     ],
     "product_eng": [
-        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "..."},
-        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "..."},
-        {"title": "...", "url": "...", "score": 8, "tldr": "...", "deep_dive": "...", "analogy": "..."}
+        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]},
+        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]},
+        {"title": "...", "url": "...", "score": 8, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]}
     ],
     "agentic_ai": [
-        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "..."},
-        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "..."},
-        {"title": "...", "url": "...", "score": 8, "tldr": "...", "deep_dive": "...", "analogy": "..."}
+        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]},
+        {"title": "...", "url": "...", "score": 9, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]},
+        {"title": "...", "url": "...", "score": 8, "tldr": "...", "deep_dive": "...", "analogy": "...", "sources": [{"name": "Source Name", "url": "https://..."}]}
     ]
 }
 ```
+
+The `sources` field must include ALL relevant source URLs you used for that item (original article, HN thread, arXiv paper, GitHub repo, etc.). Include between 1 and 4 sources per item. Use descriptive names (e.g. "Hacker News", "arXiv Paper", "GitHub Repo", "Official Blog").
 
 ## Constraints
 - NEVER include more or fewer than 3 items per pillar

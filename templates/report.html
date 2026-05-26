@@ -138,6 +138,33 @@
             margin-bottom: 10px;
         }
 
+        /* Sources */
+        .sources {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #21262d;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .sources-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #484f58;
+        }
+        .source-link {
+            font-size: 11px;
+            color: #8b949e;
+            text-decoration: none;
+            background: #21262d;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .source-link:hover { color: #c9d1d9; }
+
         /* Footer */
         .footer {
             padding: 20px 28px;
@@ -180,6 +207,14 @@
             <p>{{ item.deep_dive }}</p>
             <span class="tag tag-analogy">Analogy</span>
             <p>{{ item.analogy }}</p>
+            {% if item.sources %}
+            <div class="sources">
+                <span class="sources-label">Sources</span>
+                {% for source in item.sources %}
+                <a href="{{ source.url }}" class="source-link">{{ source.name }} ↗</a>
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
         {% endfor %}
     </div>
@@ -196,6 +231,14 @@
             <p>{{ item.deep_dive }}</p>
             <span class="tag tag-analogy">Analogy</span>
             <p>{{ item.analogy }}</p>
+            {% if item.sources %}
+            <div class="sources">
+                <span class="sources-label">Sources</span>
+                {% for source in item.sources %}
+                <a href="{{ source.url }}" class="source-link">{{ source.name }} ↗</a>
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
         {% endfor %}
     </div>
@@ -212,6 +255,14 @@
             <p>{{ item.deep_dive }}</p>
             <span class="tag tag-analogy">Analogy</span>
             <p>{{ item.analogy }}</p>
+            {% if item.sources %}
+            <div class="sources">
+                <span class="sources-label">Sources</span>
+                {% for source in item.sources %}
+                <a href="{{ source.url }}" class="source-link">{{ source.name }} ↗</a>
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
         {% endfor %}
     </div>
